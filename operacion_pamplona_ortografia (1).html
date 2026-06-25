@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Misión Secreta: El Sabotaje de la Comparsa</title>
+    <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Ubuntu:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --spy-green: #00ff66;
+            --spy-yellow: #ffcc00;
+            --spy-red: #ff3333;
+            --sanfermin-red: #b91c1c;
+            --bg-dark: #0f172a;
+            --terminal-bg: #1e293b;
+            --text-light: #f8fafc;
+            --text-muted: #94a3b8;
+            --shadow-glow: 0 0 15px rgba(0, 255, 102, 0.2);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Ubuntu', sans-serif;
+            background-color: var(--bg-dark);
+            color: var(--text-light);
+            width: 100vw;
+            height: 100vh;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            padding: 8px;
+        }
+
+        header {
+            background: var(--terminal-bg);
+            border-left: 4px solid var(--sanfermin-red);
+            padding: 8px 16px;
+            border-radius: 8px;
+            margin-bottom: 6px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.5);
+            flex-shrink: 0;
+        }
+
+        .header-title h1 {
+            font-family: 'Share Tech Mono', monospace;
+            font-size: 1.3rem;
+            color: var(--text-light);
+            letter-spacing: 1px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .header-title h1 span.badge {
+            background: var(--sanfermin-red);
+            color: white;
+            font-size: 0.7rem;
+            padding: 2px 6px;
+            border-radius: 4px;
+            text-transform: uppercase;
+        }
+
+        header p {
+            color: var(--text-muted);
+            font-size: 0.8rem;
+            font-weight: 500;
+        }
+
+        .agency-logo {
+            font-family: 'Share Tech Mono', monospace;
+            color: var(--spy-green);
+            font-size: 0.9rem;
+            border: 1px solid var(--spy-green);
+            padding: 2px 8px;
+            border-radius: 4px;
+            background: rgba(0, 255, 102, 0.05);
+        }
+
+        .evidence-container {
+            background: var(--terminal-bg);
+            border: 1px solid rgba(148, 163, 184, 0.2);
+            padding: 10px;
+            border-radius: 10px;
+            margin-bottom: 8px;
+            flex-shrink: 0;
+            position: relative;
+        }
+
+        .evidence-container h3 {
+            font-family: 'Share Tech Mono', monospace;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            color: var(--spy-yellow);
+            margin-bottom: 6px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .evidence-bank {
+            display: flex;
+            gap: 6px;
+            flex-wrap: wrap;
+            justify-content: center;
+            width: 100%;
+        }
+
+        .food-item {
+            background: #334155;
+            border: 1px solid #475569;
+            padding: 5px 12px;
+            border-radius: 6px;
+            cursor: grab;
+            font-weight: 700;
+            font-size: 0.8rem;
+            color: var(--text-light);
+            transition: all 0.2s ease;
+            user-select: none;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+        }
+
+        .food-item:hover {
+            border-color: var(--spy-yellow);
+            background: #475569;
+            transform: scale(1.03);
+        }
+
+        .food-item:active {
+            cursor: grabbing;
+            transform: scale(0.97);
+        }
+
+        .food-emoji {
+            font-size: 1.1rem;
+        }
+
+        .grid-operativa {
+            display: flex;
+            gap: 10px;
+            width: 100%;
+            flex-grow: 1;
+            min-height: 0;
+        }
+
+        .column {
+            flex: 1;
+            background: var(--terminal-bg);
+            border-radius: 12px;
+            padding: 10px;
+            display: flex;
+            flex-direction: column;
+            border: 1px solid rgba(255,255,255,0.05);
+            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+            position: relative;
+        }
+
+        .column::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 4px;
+            border-radius: 12px 12px 0 0;
+        }
+        .col-green::before { background: var(--spy-green); box-shadow: 0 0 10px var(--spy-green); }
+        .col-yellow::before { background: var(--spy-yellow); box-shadow: 0 0 10px var(--spy-yellow); }
+        .col-red::before { background: var(--spy-red); box-shadow: 0 0 10px var(--spy-red); }
+
+        .column-header {
+            text-align: center;
+            padding-bottom: 8px;
+            border-bottom: 1px solid rgba(148, 163, 184, 0.1);
+            margin-bottom: 8px;
+            flex-shrink: 0;
+        }
+
+        .column h2 {
+            font-family: 'Share Tech Mono', monospace;
+            font-size: 1.05rem;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            margin-bottom: 2px;
+        }
+        
+        .col-green h2 { color: var(--spy-green); }
+        .col-yellow h2 { color: var(--spy-yellow); }
+        .col-red h2 { color: var(--spy-red); }
+
+        .column p.desc {
+            font-size: 0.7rem;
+            color: var(--text-muted);
+            line-height: 1.3;
+        }
+
+        .drop-zone {
+            width: 100%;
+            flex-grow: 1;
+            display: flex;
+            flex-wrap: wrap;
+            align-content: flex-start;
+            justify-content: center;
+            gap: 6px;
+            padding: 8px;
+            border-radius: 8px;
+            background-color: rgba(15, 23, 42, 0.4);
+            border: 2px dashed #475569;
+            transition: all 0.2s;
+            overflow-y: auto;
+        }
+
+        .drop-zone::-webkit-scrollbar { width: 4px; }
+        .drop-zone::-webkit-scrollbar-thumb { background: #475569; border-radius: 4px; }
+
+        .col-green .drop-zone.drag-hover { border-color: var(--spy-green); background-color: rgba(0, 255, 102, 0.05); }
+        .col-yellow .drop-zone.drag-hover { border-color: var(--spy-yellow); background-color: rgba(255, 204, 0, 0.05); }
+        .col-red .drop-zone.drag-hover { border-color: var(--spy-red); background-color: rgba(255, 51, 51, 0.05); }
+
+        .drop-zone .food-item {
+            cursor: default;
+            padding: 4px 8px;
+            font-size: 0.75rem;
+            box-shadow: none;
+            background: #0f172a;
+            transform: none !important;
+        }
+
+        .col-green .drop-zone .food-item { border-color: var(--spy-green); }
+        .col-yellow .drop-zone .food-item { border-color: var(--spy-yellow); }
+        .col-red .drop-zone .food-item { border-color: var(--spy-red); }
+
+        .toast {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%) translateY(100px);
+            padding: 10px 20px;
+            border-radius: 8px;
+            font-weight: 700;
+            font-size: 0.8rem;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.5);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            opacity: 0;
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            z-index: 1000;
+            width: 85%;
+            max-width: 450px;
+            border-left: 4px solid transparent;
+            font-family: 'Share Tech Mono', monospace;
+        }
+
+        .toast.show {
+            transform: translateX(-50%) translateY(0);
+            opacity: 1;
+        }
+
+        .toast-success { background: #064e3b; color: #a7f3d0; border-left-color: var(--spy-green); border: 1px solid rgba(0,255,102,0.2); }
+        .toast-error { background: #7f1d1d; color: #fca5a5; border-left-color: var(--spy-red); border: 1px solid rgba(255,51,51,0.2); }
+
+        .victory-overlay {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(15, 23, 42, 0.9);
+            backdrop-filter: blur(4px);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 2000;
+        }
+
+        .victory-card {
+            background: var(--terminal-bg);
+            border: 2px solid var(--spy-green);
+            padding: 25px;
+            border-radius: 16px;
+            text-align: center;
+            width: 85%;
+            max-width: 400px;
+            box-shadow: 0 0 30px rgba(0, 255, 102, 0.2);
+            animation: bootTerminal 0.4s ease-out;
+        }
+
+        @keyframes bootTerminal {
+            0% { transform: scale(0.9); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        .victory-card h2 { font-family: 'Share Tech Mono', monospace; color: var(--spy-green); font-size: 1.6rem; margin-bottom: 10px; }
+        .victory-card p { color: var(--text-light); font-size: 0.85rem; margin-bottom: 15px; line-height: 1.4; }
+
+        .btn {
+            background: var(--sanfermin-red);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 6px;
+            font-size: 0.9rem;
+            cursor: pointer;
+            font-weight: bold;
+            font-family: 'Share Tech Mono', monospace;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            box-shadow: 0 4px 6px rgba(185, 28, 28, 0.3);
+            transition: all 0.2s;
+        }
+        
+        .btn:hover { background: #991b1b; transform: translateY(-1px); }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="header-title">
+            <h1>🕵️‍♂️ OPERACIÓN: PAMPLONA <span class="badge">Alto Secreto</span></h1>
+            <p>Misión: Neutralizar el plan contra el menú de los Gigantes antes del Chupinazo.</p>
+        </div>
+        <div class="agency-logo">AGENCIA C.I.N.</div>
+    </header>
+
+    <div class="evidence-container">
+        <h3>📂 Análisis de Evidencias Decodificadas (Arrastra al escáner):</h3>
+        <div class="evidence-bank" id="bank">
+            <!-- Inyección dinámica de datos -->
+        </div>
+    </div>
+
+    <div class="grid-operativa">
+        <!-- Verde -->
+        <div class="column col-green">
+            <div class="column-header">
+                <h2>🔋 Combustible Gigante</h2>
+                <p class="desc">Materias primas reales. Energía limpia para bailar en la procesión sin bajones.</p>
+            </div>
+            <div id="green" class="drop-zone" ondragover="allowDrop(event)" ondragleave="dragLeave(event)" ondrop="drop(event)"></div>
+        </div>
+
+        <!-- Amarillo -->
+        <div class="column col-yellow">
+            <div class="column-header">
+                <h2>⚠️ Alerta Infiltrados</h2>
+                <p class="desc">Procesados o refinados. Vigilancia obligatoria. Consumo muy ocasional.</p>
+            </div>
+            <div id="yellow" class="drop-zone" ondragover="allowDrop(event)" ondragleave="dragLeave(event)" ondrop="drop(event)"></div>
+        </div>
+
+        <!-- Rojo -->
+        <div class="column col-red">
+            <div class="column-header">
+                <h2>🛑 Plan de Sabotaje</h2>
+                <p class="desc">Ultraprocesados destructivos. Calorías vacías y químicos. ¡Eliminar de la fiesta!</p>
+            </div>
+            <div id="red" class="drop-zone" ondragover="allowDrop(event)" ondragleave="dragLeave(event)" ondrop="drop(event)"></div>
+        </div>
+    </div>
+
+    <div id="toast" class="toast">
+        <span id="toast-icon"></span>
+        <span id="toast-msg"></span>
+    </div>
+
+    <div id="victory-overlay" class="victory-overlay">
+        <div class="victory-card">
+            <h2>SABOTAJE ABORTADO 👑🎉</h2>
+            <p>Agente, has salvado las fiestas de Pamplona. Los Gigantes mantendrán intactas sus fuerzas para bailar por las calles gracias a tu impecable análisis científico.</p>
+            <button class="btn" onclick="location.reload()">Reiniciar Dispositivo</button>
+        </div>
+    </div>
+
+    <script>
+        const foods = [
+            // Combustible Gigante (Verdes)
+            { id: "f1", emoji: "🍎", name: "Manzana Fresca", correct: "green", msg: "¡Verificado! Fibra y vitaminas puras para aguantar todo el recorrido." },
+            { id: "f2", emoji: "🍲", name: "Lentejas de la Ribera", correct: "green", msg: "¡Excelente! Legumbres ricas en hierro y proteína vegetal para la Comparsa." },
+            { id: "f3", emoji: "🥜", name: "Nueces de Navarra", correct: "green", msg: "¡Acierto! Grasas omega-3 de alta calidad para el cerebro del agente." },
+            { id: "f4", emoji: "🥦", name: "Brócoli Fresco", correct: "green", msg: "¡Correcto! Altísima densidad de micronutrientes libres de manipulación." },
+            { id: "f5", emoji: "🥚", name: "Huevos de Granja", correct: "green", msg: "¡Confirmado! Proteína pura y saciante para el esfuerzo físico." },
+            { id: "f6", emoji: "🌾", name: "Avena Integral", correct: "green", msg: "¡Perfecto! Energía de liberación lenta, ideal para correr el encierro." },
+            
+            // Infiltrados (Amarillos)
+            { id: "f7", emoji: "🧃", name: "Zumo Industrial", correct: "yellow", msg: "¡Infiltrado detectado! Carece de fibra, disparando el azúcar rápido. Consumo bajo sospecha." },
+            { id: "f8", emoji: "🍞", name: "Pan de Molde Blanco", correct: "yellow", msg: "¡Clasificado! Harina muy refinada con nulo valor estructural. Moderación extrema." },
+            { id: "f9", emoji: "🥓", name: "Fiambre Industrial", correct: "yellow", msg: "¡Alerta! Contiene féculas y exceso de sodio en vez de proteína limpia." },
+            { id: "f10", emoji: "🥣", name: "Yogur de Sabores", correct: "yellow", msg: "¡Ojo! El marketing lo camufla, pero contiene casi 4 terrones de azúcar. Cuidado." },
+            
+            // Sabotaje (Rojos)
+            { id: "f11", emoji: "🍪", name: "Galletas María (Trampa)", correct: "red", msg: "¡DESMONTADO! El gran mito del desayuno saludable es un ultraprocesado perjudicial." },
+            { id: "f12", emoji: "🥤", name: "Refresco de Cola", correct: "red", msg: "¡Peligro! Ácido fosfórico y azúcar líquido destructores de la salud." },
+            { id: "f13", emoji: "🍩", name: "Bollería Industrial", correct: "red", msg: "¡Sabotaje puro! Grasas hidrogenadas y azúcar que dañan el organismo." },
+            { id: "f14", emoji: "🍬", name: "Gominolas de Colores", correct: "red", msg: "¡Evacuado! Jarabes químicos puros diseñados para enganchar las papilas gustativas." },
+            { id: "f15", emoji: "🍟", name: "Patatas Fritas de Bolsa", correct: "red", msg: "¡Fuera! Aceites fritos refinados de baja calidad y pico extremo de sodio." },
+            { id: "f16", emoji: "🥣", name: "Cereales Azucarados", correct: "red", msg: "¡Publicidad engañosa neutralizada! Puro azúcar con colorantes nocivos." }
+        ];
+
+        let correctCount = 0;
+        let toastTimeout;
+
+        function init() {
+            const bank = document.getElementById("bank");
+            foods.sort(() => Math.random() - 0.5).forEach(f => {
+                const item = document.createElement("div");
+                item.className = "food-item";
+                item.id = f.id;
+                item.innerHTML = `<span class="food-emoji">${f.emoji}</span> <span>${f.name}</span>`;
+                item.draggable = true;
+                item.ondragstart = drag;
+                bank.appendChild(item);
+            });
+        }
+
+        function allowDrop(ev) {
+            ev.preventDefault();
+            const dropZone = ev.target.closest('.drop-zone');
+            if (dropZone) dropZone.classList.add("drag-hover");
+        }
+
+        function dragLeave(ev) {
+            const dropZone = ev.target.closest('.drop-zone');
+            if (dropZone) dropZone.classList.remove("drag-hover");
+        }
+
+        function drag(ev) {
+            ev.dataTransfer.setData("text", ev.currentTarget.id);
+        }
+
+        function showToast(msg, isSuccess) {
+            const toast = document.getElementById("toast");
+            document.getElementById("toast-icon").innerText = isSuccess ? "📡 ANÁLISIS:" : "⚠️ ALERTA:";
+            document.getElementById("toast-msg").innerText = msg;
+            
+            toast.className = "toast " + (isSuccess ? "toast-success" : "toast-error");
+            
+            void toast.offsetWidth;
+            toast.classList.add("show");
+            
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => { toast.classList.remove("show"); }, 2800);
+        }
+
+        function drop(ev) {
+            ev.preventDefault();
+            const targetZone = ev.currentTarget;
+            targetZone.classList.remove("drag-hover");
+            
+            const data = ev.dataTransfer.getData("text");
+            const element = document.getElementById(data);
+            if (!element) return;
+            
+            const foodData = foods.find(f => f.id === data);
+            
+            if (targetZone.id === foodData.correct) {
+                targetZone.appendChild(element);
+                element.draggable = false;
+                
+                showToast(foodData.msg, true);
+                correctCount++;
+                
+                if (correctCount === foods.length) {
+                    setTimeout(() => {
+                        document.getElementById("victory-overlay").style.display = "flex";
+                    }, 500);
+                }
+            } else {
+                showToast(`Denegado. El análisis de datos indica que "${foodData.name}" no corresponde a esta categoría de seguridad.`, false);
+            }
+        }
+
+        window.onload = init;
+    </script>
+</body>
+</html>
